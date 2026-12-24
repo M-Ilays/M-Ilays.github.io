@@ -103,11 +103,11 @@ export default function Hero() {
               className="hero-anim max-w-lg leading-relaxed mb-9 text-base sm:text-lg"
               style={{ animationDelay: '0.35s', color: 'var(--text-2)' }}
             >
-              More than one year of professional SQA experience in{' '}
-              <span style={{ color: 'var(--text)' }}>manual testing</span>,{' '}
-              <span style={{ color: 'var(--text)' }}>QA automation</span>{' '}
-              (Selenium · Playwright), and{' '}
-              <span style={{ color: 'var(--text)' }}>AI-assisted QA</span>.
+              I build reliable test automation with{' '}
+              <span style={{ color: 'var(--text)' }}>Playwright, Selenium, TypeScript, and Python</span>,
+              covering APIs and CI/CD while exploring{' '}
+              <span style={{ color: 'var(--text)' }}>AI-powered QA</span>. Open to UAE relocation
+              and remote opportunities.
             </p>
 
             {/* CTAs */}
@@ -115,14 +115,8 @@ export default function Hero() {
               className="hero-anim flex flex-wrap justify-center lg:justify-start gap-3 mb-9"
               style={{ animationDelay: '0.45s' }}
             >
-              <a href="#experience" className="btn-primary">
-                View Experience
-              </a>
-              <a href="#projects" className="btn-ghost">
+              <a href="#projects" className="btn-primary">
                 View Projects
-              </a>
-              <a href="#hire" className="btn-ghost">
-                Hire Me
               </a>
               <a
                 href={personal.resume}
@@ -130,7 +124,10 @@ export default function Hero() {
                 className="btn-ghost"
               >
                 <Download size={16} aria-hidden="true" />
-                Download Resume
+                Download CV
+              </a>
+              <a href="#hire" className="btn-ghost">
+                Contact
               </a>
             </div>
 
@@ -234,7 +231,9 @@ export default function Hero() {
               {/* Photo */}
               <img
                 src="/profile.png"
-                alt="Muhammad Ilyas – SQA Engineer"
+                alt="Muhammad Ilyas – QA Automation Engineer and SDET"
+                width={918}
+                height={1024}
                 className="relative rounded-full object-cover object-top"
                 style={{
                   width: 'clamp(148px, 28vw, 240px)',
@@ -242,6 +241,7 @@ export default function Hero() {
                   boxShadow: '0 20px 60px rgba(0,0,0,0.5)',
                 }}
                 loading="eager"
+                fetchPriority="high"
               />
             </div>
           </div>

@@ -8,11 +8,15 @@ interface Props {
 }
 
 export function SectionHeading({ title, subtitle, headingId, compact = false }: Props) {
+  const id =
+    headingId ??
+    `${title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}-heading`
+
   return (
     <Reveal>
       <div>
         <h2
-          id={headingId}
+          id={id}
           className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-100"
         >
           {title}

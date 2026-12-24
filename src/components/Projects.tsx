@@ -8,6 +8,9 @@ const accents = [
   { color: '#38bdf8' },
   { color: '#f472b6' },
   { color: '#a78bfa' },
+  { color: '#34d399' },
+  { color: '#fb923c' },
+  { color: '#facc15' },
 ]
 
 export default function Projects() {
@@ -20,17 +23,24 @@ export default function Projects() {
     >
       <div className="container-max">
         <SectionHeading
-          title="AI & Software Projects"
-          subtitle="Applications I designed and built"
+          title="Selected Projects"
+          subtitle="QA automation frameworks and AI-powered software"
+          headingId="projects-heading"
         />
 
-        <div className="grid grid-cols-1 xl:grid-cols-3 gap-5">
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
           {projects.map((proj, i) => {
-            const { color } = accents[i]
+            const { color } = accents[i] ?? accents[0]
             return (
-              <Reveal key={proj.name} delay={i * 80}>
+              <Reveal
+                key={proj.name}
+                delay={i * 80}
+                className={proj.featured ? 'md:col-span-2' : ''}
+              >
                 <article
-                  className="relative flex flex-col rounded-[14px] overflow-hidden h-full transition-all duration-300"
+                  className={`relative flex flex-col rounded-[14px] overflow-hidden h-full transition-all duration-300 ${
+                    proj.featured ? 'md:flex-row' : ''
+                  }`}
                   style={{
                     background: 'linear-gradient(145deg, var(--surface) 0%, var(--bg-2) 100%)',
                     border: '1px solid var(--border)',
@@ -50,10 +60,18 @@ export default function Projects() {
                 >
                   <div
                     aria-hidden="true"
-                    style={{ height: 3, background: `linear-gradient(90deg, ${color}, ${color}44)` }}
+                    className={proj.featured ? 'md:w-1.5 md:h-auto' : ''}
+                    style={{
+                      height: proj.featured ? undefined : 3,
+                      background: `linear-gradient(90deg, ${color}, ${color}44)`,
+                    }}
                   />
 
-                  <div className="flex flex-col flex-1 p-5 sm:p-6">
+                  <div
+                    className={`flex flex-col flex-1 p-5 sm:p-6 ${
+                      proj.featured ? 'md:grid md:grid-cols-[minmax(0,1.4fr)_minmax(14rem,0.8fr)] md:gap-x-8' : ''
+                    }`}
+                  >
                     <p
                       className="text-xs font-semibold tracking-wide mb-3"
                       style={{ color }}
@@ -77,7 +95,9 @@ export default function Projects() {
 
                     {proj.highlights.length > 0 && (
                       <ul
-                        className="space-y-1.5 mb-5 flex-1"
+                        className={`space-y-1.5 mb-5 flex-1 ${
+                          proj.featured ? 'md:col-start-2 md:row-start-1 md:row-span-4 md:mt-1' : ''
+                        }`}
                         aria-label="Project details"
                       >
                         {proj.highlights.map((h) => (
@@ -98,7 +118,9 @@ export default function Projects() {
                     )}
 
                     <div
-                      className="flex flex-wrap gap-1.5 mb-5"
+                      className={`flex flex-wrap gap-1.5 mb-5 ${
+                        proj.featured ? 'md:col-start-1' : ''
+                      }`}
                       role="list"
                       aria-label="Topics"
                     >
@@ -118,18 +140,26 @@ export default function Projects() {
                       ))}
                     </div>
 
-                    <a
-                      href={proj.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 text-sm font-semibold mt-auto self-start"
-                      style={{ color }}
-                      aria-label={`View ${proj.name} on GitHub`}
-                    >
-                      <GithubIcon size={15} />
-                      View on GitHub
-                      <ExternalLink size={12} aria-hidden="true" />
-                    </a>
+                    {proj.github ? (
+                      <a
+                        href={proj.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={`inline-flex items-center gap-2 text-sm font-semibold mt-auto self-start ${
+                          proj.featured ? 'md:col-start-1' : ''
+                        }`}
+                        style={{ color }}
+                        aria-label={`View ${proj.name} on GitHub`}
+                      >
+                        <GithubIcon size={15} />
+                        View on GitHub
+                        <ExternalLink size={12} aria-hidden="true" />
+                      </a>
+                    ) : (
+                      <p className="mt-auto text-xs" style={{ color: 'var(--text-3)' }}>
+                        Private prototype · no public repository link
+                      </p>
+                    )}
                   </div>
                 </article>
               </Reveal>

@@ -1,32 +1,36 @@
-# React + TypeScript + Vite
+# Muhammad Ilyas — QA Automation Engineer & SDET
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Personal portfolio built with React, TypeScript, Vite, and Tailwind CSS.
 
-Currently, two official plugins are available:
+## Requirements
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Node.js 22 or later
+- npm
 
-## React Compiler
+## Local development
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```powershell
+npm ci
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Vite prints the local development URL in the terminal.
+
+## Checks and production build
+
+```powershell
+npm run lint
+npm run build
+```
+
+The build runs TypeScript project checks and writes the production site to `docs/`. The repository's GitHub Pages configuration serves the `main` branch's `/docs` folder.
+
+## Deploying to GitHub Pages
+
+Build the site, review the generated files in `docs/`, then commit and push them when you are ready to publish. No deployment is performed by these local commands.
+
+For the inquiry form, configure `VITE_WEB3FORMS_ACCESS_KEY` in a local `.env` file for local builds or as a GitHub Actions secret for the workflow. The form provider's access key is used by the browser and will be present in the public JavaScript bundle; do not put private credentials or unrelated secrets in this variable. Keep `.env` out of version control.
+
+## Contact form
+
+The form validates required fields in the browser and submits through Web3Forms when configured. If the service is not configured or unavailable, visitors can use the direct email link instead.

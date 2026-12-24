@@ -24,7 +24,7 @@ export default function Experience() {
       style={{ background: 'linear-gradient(180deg, transparent, rgba(56,189,248,0.025) 50%, transparent)' }}
     >
       <div className="container-max">
-        <SectionHeading title="Professional Experience" />
+        <SectionHeading title="Professional Experience" headingId="experience-heading" />
 
         <ol className="relative space-y-0" aria-label="Work history">
           {experience.map((job, i) => (

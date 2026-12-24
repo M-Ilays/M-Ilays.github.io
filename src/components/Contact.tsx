@@ -73,8 +73,8 @@ export default function Contact() {
 
             <Reveal>
               <p className="text-sm leading-relaxed mb-5" style={{ color: 'var(--text-2)' }}>
-                I'm currently open to SQA and QA Automation opportunities. Send an inquiry, or
-                copy my email and write directly.
+                I'm open to QA Automation and SDET opportunities, including remote roles and UAE
+                relocation. Send an inquiry or email me directly.
               </p>
             </Reveal>
 
@@ -183,12 +183,14 @@ function EmailCard() {
         >
           Email
         </p>
-        <p
-          className="text-sm font-medium mt-0.5 break-all"
-          style={{ color: 'var(--text)', userSelect: 'all' }}
+        <a
+          href={`mailto:${personal.email}`}
+          className="text-sm font-medium mt-0.5 break-all underline-offset-4 hover:underline"
+          aria-label={`Email Muhammad Ilyas at ${personal.email}`}
+          style={{ color: 'var(--text)' }}
         >
           {personal.email}
-        </p>
+        </a>
       </div>
 
       <button

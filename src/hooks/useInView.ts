@@ -8,12 +8,6 @@ export function useInView(threshold = 0.12) {
     const el = ref.current
     if (!el) return
 
-    // Skip observer if motion is reduced — treat everything as visible
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setInView(true)
-      return
-    }
-
     const obs = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {

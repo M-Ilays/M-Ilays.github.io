@@ -9,6 +9,7 @@ const navLinks = [
   { label: 'QA Work',    href: '#qa-work'    },
   { label: 'Projects',   href: '#projects'   },
   { label: 'Skills',     href: '#skills'     },
+  { label: 'Certifications', href: '#certifications' },
   { label: 'Hire Me',    href: '#hire'       },
 ]
 
@@ -25,6 +26,17 @@ export default function Navbar() {
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
+
+  useEffect(() => {
+    if (!open) return
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setOpen(false)
+    }
+
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [open])
 
   /* Active section via IntersectionObserver */
   useEffect(() => {
@@ -78,6 +90,7 @@ export default function Navbar() {
               <a
                 key={link.href}
                 href={link.href}
+                aria-current={isActive ? 'location' : undefined}
                 className="relative px-3 py-2 text-sm rounded-md transition-colors duration-200"
                 style={{
                   color: isActive ? 'var(--sky)' : 'var(--text-2)',
@@ -142,6 +155,7 @@ export default function Navbar() {
 
         {/* Mobile hamburger */}
         <button
+          type="button"
           className="lg:hidden p-2 rounded-md transition-colors"
           style={{ color: 'var(--text-2)' }}
           onClick={() => setOpen(!open)}
@@ -172,6 +186,7 @@ export default function Navbar() {
                   key={link.href}
                   href={link.href}
                   onClick={close}
+                  aria-current={isActive ? 'location' : undefined}
                   className="px-3 py-2.5 text-sm rounded-md transition-colors"
                   style={{
                     color: isActive ? 'var(--sky)' : 'var(--text-2)',

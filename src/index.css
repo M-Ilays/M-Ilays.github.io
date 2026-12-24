@@ -226,7 +226,8 @@
   font-weight: 600;
   border-radius: 8px;
   background: var(--sky-dim);
-  color: #fff;
+  color: #082f49;
+  text-decoration: none;
   transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
 }
 .btn-primary:hover {
@@ -244,6 +245,7 @@
   border-radius: 8px;
   border: 1px solid var(--border-hi);
   color: var(--text-2);
+  text-decoration: none;
   transition: border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
 }
 .btn-ghost:hover {

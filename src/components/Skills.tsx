@@ -3,11 +3,10 @@ import { SectionHeading } from './SectionHeading'
 import { Reveal } from './Reveal'
 
 const categoryColors: Record<string, string> = {
-  Testing:              '#38bdf8',
-  Automation:           '#a78bfa',
-  'Languages & Tools':  '#34d399',
-  'AI & Emerging':      '#fb923c',
-  AI:                   '#fb923c',
+  'Test Automation & Programming': '#38bdf8',
+  'API, Database & Performance Testing': '#a78bfa',
+  'CI/CD & Engineering Tools': '#34d399',
+  'AI-Powered QA & Agentic AI': '#fb923c',
 }
 
 export default function Skills() {
@@ -18,9 +17,13 @@ export default function Skills() {
       aria-labelledby="skills-heading"
     >
       <div className="container-max">
-        <SectionHeading title="Skills" />
+        <SectionHeading
+          title="Technical Skills"
+          subtitle="Tools and technologies I use across testing, delivery, and AI-powered QA"
+          headingId="skills-heading"
+        />
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div className="grid sm:grid-cols-2 gap-5">
           {skillGroups.map((group, i) => {
             const color = categoryColors[group.category] ?? '#38bdf8'
             return (

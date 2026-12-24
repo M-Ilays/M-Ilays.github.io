@@ -12,6 +12,9 @@ function githubPagesBase() {
 
 export default defineConfig({
   base: githubPagesBase(),
+  build: {
+    outDir: 'docs',
+  },
   plugins: [
     react(),
     tailwindcss(),

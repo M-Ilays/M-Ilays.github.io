@@ -46,29 +46,25 @@ export default function About() {
               <p>
                 I'm a{' '}
                 <span style={{ color: 'var(--text)', fontWeight: 600 }}>
-                  Software Quality Assurance Engineer
+                  QA Automation Engineer and SDET
                 </span>{' '}
-                with more than one year of professional SQA experience in manual testing,
-                automation frameworks, and AI-assisted QA.
+                specializing in reliable automation and AI-powered quality engineering.
               </p>
               <p>
-                My day-to-day spans{' '}
-                <span style={{ color: 'var(--text)', fontWeight: 500 }}>manual testing</span> of
-                complex workflows,{' '}
+                I work across{' '}
                 <span style={{ color: 'var(--text)', fontWeight: 500 }}>
-                  Selenium and Playwright automation
-                </span>{' '}
-                with CI/CD integration, and{' '}
-                <span style={{ color: 'var(--text)', fontWeight: 500 }}>API testing</span>.
-                I hold a BS in Information Technology from Bahria University.
-              </p>
-              <p>
-                Beyond professional work I build{' '}
-                <span style={{ color: 'var(--text)', fontWeight: 500 }}>
-                  AI-assisted QA tools
+                  Playwright, Selenium, TypeScript, and Python
                 </span>
-                — autonomous browser agents, intelligent bug reporters, and collaborative
-                platforms — exploring how AI can reduce the manual burden of quality assurance.
+                , with experience in UI and API testing, databases, performance testing, and
+                Jenkins CI/CD. I hold a BS in Information Technology from Bahria University.
+              </p>
+              <p>
+                I also build{' '}
+                <span style={{ color: 'var(--text)', fontWeight: 500 }}>
+                  AI-powered QA tools
+                </span>
+                , including autonomous browser testing and evidence-based reporting. I am open to
+                UAE relocation and remote opportunities.
               </p>
             </div>
           </Reveal>
