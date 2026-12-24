@@ -194,18 +194,6 @@ export const skillGroups = [
   },
 ]
 
-// ── Certifications ────────────────────────────────────────────
-export const certifications = [
-  { name: 'Playwright & Agentic AI', issuer: 'Test Automation University (TAU)' },
-  {
-    name: 'Building Custom MCP Servers for Quality Engineering',
-    issuer: 'Test Automation University (TAU)',
-  },
-  { name: 'Agentic AI', issuer: 'Udacity / AWS' },
-  { name: 'AI Essentials', issuer: 'Google' },
-  { name: 'Selenium WebDriver & Java', issuer: 'Coursera' },
-]
-
 // ── Education ─────────────────────────────────────────────────
 export const education = {
   degree: 'BS Information Technology',

@@ -305,3 +305,55 @@
   font-size: 12px;
   color: #f87171;
 }
+
+/* ── Certification preview dialog ───────────────────────────── */
+.credential-dialog {
+  width: min(92vw, 64rem);
+  max-width: none;
+  max-height: 90svh;
+  padding: 0;
+  overflow: auto;
+  color: var(--text);
+  background: linear-gradient(145deg, var(--surface) 0%, var(--bg-2) 100%);
+  border: 1px solid var(--border-hi);
+  border-radius: 16px;
+}
+
+.credential-dialog::backdrop {
+  background: rgba(2, 8, 18, 0.84);
+  backdrop-filter: blur(5px);
+}
+
+.credential-dialog__content {
+  padding: clamp(1rem, 3vw, 1.75rem);
+}
+
+.credential-dialog__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  flex: 0 0 auto;
+  color: var(--text);
+  background: var(--surface-2);
+  border: 1px solid var(--border-hi);
+  border-radius: 0.75rem;
+}
+
+.credential-dialog__image {
+  display: block;
+  width: 100%;
+  max-height: 68svh;
+  margin-top: 1.25rem;
+  object-fit: contain;
+  border-radius: 0.5rem;
+}
+
+.certification-logo {
+  display: block;
+  width: auto;
+  max-width: 3.5rem;
+  max-height: 1.75rem;
+  object-fit: contain;
+}
