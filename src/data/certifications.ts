@@ -10,11 +10,12 @@ export interface Certification {
   title: string
   issuer: string
   logos: CertificationLogo[]
-  completedAt: string | null
+  issuedAt: {
+    dateTime: string
+    label: string
+  } | null
   skills: string[]
-  courseUrl?: string
-  courseAction?: 'View Course' | 'View Program'
-  credentialUrl?: string
+  certificateUrl: string
   previewImage?: string
 }
 
@@ -31,10 +32,10 @@ export const certifications: Certification[] = [
         height: 16,
       },
     ],
-    completedAt: null,
+    issuedAt: { dateTime: '2026-11', label: 'November 2026' },
     skills: ['Playwright', 'Agentic AI', 'MCP', 'Test Automation'],
-    courseUrl: 'https://testautomationu.applitools.com/playwright-agentic-ai-test-frameworks/index.html',
-    courseAction: 'View Course',
+    certificateUrl:
+      'https://us-central1-testautomationu-9e0b6.cloudfunctions.net/app/sharable/ed28a354',
   },
   {
     id: 'tau-custom-mcp-quality-engineering',
@@ -48,43 +49,46 @@ export const certifications: Certification[] = [
         height: 16,
       },
     ],
-    completedAt: null,
+    issuedAt: { dateTime: '2026-12', label: 'December 2026' },
     skills: ['MCP', 'Quality Engineering', 'Java', 'Spring Boot'],
-    courseUrl: 'https://testautomationu.applitools.com/building-custom-mcp-servers/',
-    courseAction: 'View Course',
+    certificateUrl:
+      'https://us-central1-testautomationu-9e0b6.cloudfunctions.net/app/sharable/e685056c',
   },
   {
     id: 'aws-agentic-ai-business-professional',
-    title: 'AWS Agentic AI Business Professional Nanodegree',
+    title: 'Future AWS Agentic AI Business Professional',
     issuer: 'Udacity / AWS',
     logos: [
       { src: '/issuer-logos/udacity.svg', alt: 'Udacity logo', width: 24, height: 24 },
       { src: '/issuer-logos/aws.svg', alt: 'AWS logo', width: 44, height: 27 },
     ],
-    completedAt: null,
+    issuedAt: { dateTime: '2026-10-24', label: 'October 24, 2026' },
     skills: ['Agentic AI', 'AWS', 'AI Workflows', 'Business Automation'],
-    courseUrl: 'https://www.udacity.com/scholarships/aws-ai-ml-scholars',
-    courseAction: 'View Program',
+    certificateUrl: 'https://www.udacity.com/certificate/e/97c31078-9011-11f1-acd8-379bfddaf9c9',
   },
   {
     id: 'coursera-selenium-webdriver-java',
-    title: 'Selenium WebDriver & Java',
-    issuer: 'Coursera',
+    title: 'Mastering Selenium WebDriver and Java Fundamentals',
+    issuer: 'Packt / Coursera',
     logos: [
       { src: '/issuer-logos/coursera.svg', alt: 'Coursera logo', width: 24, height: 24 },
     ],
-    completedAt: null,
+    issuedAt: { dateTime: '2025-10-08', label: 'October 8, 2025' },
     skills: ['Selenium WebDriver', 'Java', 'Test Automation'],
+    certificateUrl: 'https://coursera.org/verify/MOLNSQCQAPV2',
   },
   {
     id: 'google-ai-essentials',
     title: 'Google AI Essentials',
-    issuer: 'Google',
-    logos: [{ src: '/issuer-logos/google.svg', alt: 'Google logo', width: 24, height: 24 }],
-    completedAt: null,
+    issuer: 'Google / Coursera',
+    logos: [
+      { src: '/issuer-logos/google.svg', alt: 'Google logo', width: 24, height: 24 },
+      { src: '/issuer-logos/coursera.svg', alt: 'Coursera logo', width: 24, height: 24 },
+    ],
+    issuedAt: { dateTime: '2026-10', label: 'October 2026' },
     skills: ['Generative AI', 'Prompting', 'Responsible AI'],
-    courseUrl: 'https://grow.google/ai-essentials/',
-    courseAction: 'View Course',
+    certificateUrl:
+      'https://www.coursera.org/account/accomplishments/specialization/WUJOLOOU4UPS',
   },
   {
     id: 'aws-ai-practitioner-challenge',
@@ -94,10 +98,9 @@ export const certifications: Certification[] = [
       { src: '/issuer-logos/udacity.svg', alt: 'Udacity logo', width: 24, height: 24 },
       { src: '/issuer-logos/aws.svg', alt: 'AWS logo', width: 44, height: 27 },
     ],
-    completedAt: null,
+    issuedAt: null,
     skills: ['AWS AI', 'Generative AI', 'Amazon Bedrock', 'Responsible AI'],
-    courseUrl: 'https://www.udacity.com/scholarships/aws-ai-ml-scholars',
-    courseAction: 'View Program',
+    certificateUrl: 'https://www.udacity.com/certificate/e/10be5fb8-3631-11f1-9797-7b75b499e4fa',
   },
 ]
 

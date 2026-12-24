@@ -209,13 +209,10 @@ function CertificationCard({ certification, onPreview }: CertificationCardProps)
         {certification.issuer}
       </p>
 
-      {certification.completedAt && (
+      {certification.issuedAt && (
         <p className="mt-4 text-xs" style={{ color: 'var(--text-3)' }}>
-          <time dateTime={certification.completedAt}>
-            Completed {new Date(`${certification.completedAt}T00:00:00`).toLocaleDateString(
-              'en',
-              { year: 'numeric', month: 'long' },
-            )}
+          <time dateTime={certification.issuedAt.dateTime}>
+            Issued {certification.issuedAt.label}
           </time>
         </p>
       )}
@@ -229,33 +226,17 @@ function CertificationCard({ certification, onPreview }: CertificationCardProps)
       </ul>
 
       <div className="mt-auto flex flex-wrap items-center gap-4 pt-5">
-        {certification.credentialUrl && (
-          <a
-            href={certification.credentialUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold"
-            style={{ color: 'var(--sky)' }}
-            aria-label={`Verify ${certification.title}`}
-          >
-            Verify Credential
-            <ExternalLink size={13} aria-hidden="true" />
-          </a>
-        )}
-
-        {certification.courseUrl && (
-          <a
-            href={certification.courseUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold"
-            style={{ color: 'var(--sky)' }}
-            aria-label={`${certification.courseAction ?? 'View Course'}: ${certification.title}`}
-          >
-            {certification.courseAction ?? 'View Course'}
-            <ExternalLink size={13} aria-hidden="true" />
-          </a>
-        )}
+        <a
+          href={certification.certificateUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1.5 text-sm font-semibold"
+          style={{ color: 'var(--sky)' }}
+          aria-label={`View certificate for ${certification.title}`}
+        >
+          View Certificate
+          <ExternalLink size={13} aria-hidden="true" />
+        </a>
 
         {certification.previewImage && (
           <button
