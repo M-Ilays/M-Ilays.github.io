@@ -221,6 +221,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  min-height: 44px;
   padding: 10px 20px;
   font-size: 14px;
   font-weight: 600;
@@ -239,6 +240,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  min-height: 44px;
   padding: 10px 20px;
   font-size: 14px;
   font-weight: 600;
@@ -276,6 +278,16 @@
   font-size: 13px;
   font-weight: 600;
   color: var(--text);
+}
+
+.form-required-note {
+  margin-bottom: 1rem;
+  color: var(--text-2);
+  font-size: 12px;
+}
+
+.form-required-marker {
+  color: #f87171;
 }
 
 .form-input {
@@ -352,8 +364,8 @@
 
 .certification-logo {
   display: block;
-  width: auto;
-  max-width: 3.5rem;
-  max-height: 1.75rem;
+  width: 2rem;
+  height: 2rem;
+  flex: 0 0 2rem;
   object-fit: contain;
 }

@@ -58,17 +58,17 @@ export default function Hero() {
         />
       </div>
 
-      <div className="container-max w-full px-6 py-24 sm:py-28 lg:py-0" style={{ minHeight: '100vh', display: 'flex', alignItems: 'center' }}>
-        <div className="w-full flex flex-col-reverse lg:flex-row items-center justify-between gap-10 lg:gap-14">
+      <div className="container-max w-full px-6 py-20 sm:py-28 lg:py-0" style={{ minHeight: '100svh', display: 'flex', alignItems: 'center' }}>
+        <div className="w-full flex flex-col-reverse lg:flex-row items-center justify-between gap-6 sm:gap-10 lg:gap-14">
 
           {/* ── Text column ── */}
             <div className="flex-1 text-center lg:text-left">
 
             {/* Status badge */}
             <div
-              className="hero-anim inline-flex items-center gap-2 px-3.5 py-1 mb-7 rounded-full text-sm font-medium"
+              className="hero-anim inline-flex items-center gap-2 px-3.5 py-1 mb-5 sm:mb-7 rounded-full text-sm font-medium"
               style={{
-                animationDelay: '0.05s',
+                animationDelay: '0s',
                 border: '1px solid rgba(56,189,248,0.3)',
                 background: 'rgba(56,189,248,0.08)',
                 color: 'var(--sky)',
@@ -85,7 +85,7 @@ export default function Hero() {
             {/* Name */}
             <h1
               className="hero-anim text-4xl sm:text-5xl lg:text-[3.6rem] font-extrabold tracking-tight leading-tight mb-3"
-              style={{ animationDelay: '0.15s', color: 'var(--text)' }}
+              style={{ animationDelay: '0.05s', color: 'var(--text)' }}
             >
               {personal.name}
             </h1>
@@ -93,15 +93,15 @@ export default function Hero() {
             {/* Role */}
             <p
               className="hero-anim text-xl sm:text-2xl font-semibold mb-5"
-              style={{ animationDelay: '0.25s', color: 'var(--sky)' }}
+              style={{ animationDelay: '0.1s', color: 'var(--sky)' }}
             >
               {personal.title}
             </p>
 
             {/* Description */}
             <p
-              className="hero-anim max-w-lg leading-relaxed mb-9 text-base sm:text-lg"
-              style={{ animationDelay: '0.35s', color: 'var(--text-2)' }}
+              className="hero-anim max-w-lg leading-relaxed mb-6 sm:mb-9 text-base sm:text-lg"
+              style={{ animationDelay: '0.12s', color: 'var(--text-2)' }}
             >
               I build reliable test automation with{' '}
               <span style={{ color: 'var(--text)' }}>Playwright, Selenium, TypeScript, and Python</span>,
@@ -112,8 +112,8 @@ export default function Hero() {
 
             {/* CTAs */}
             <div
-              className="hero-anim flex flex-wrap justify-center lg:justify-start gap-3 mb-9"
-              style={{ animationDelay: '0.45s' }}
+              className="hero-anim flex flex-wrap justify-center lg:justify-start gap-3 mb-6 sm:mb-9"
+              style={{ animationDelay: '0.15s' }}
             >
               <a href="#projects" className="btn-primary">
                 View Projects
@@ -134,14 +134,14 @@ export default function Hero() {
             {/* Social links */}
             <div
               className="hero-anim flex justify-center lg:justify-start gap-6"
-              style={{ animationDelay: '0.55s' }}
+              style={{ animationDelay: '0.18s' }}
             >
               <a
                 href={personal.github}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Visit My Github profile"
-                className="hero-social flex items-center gap-2 text-sm transition-all duration-200 group"
+                className="hero-social inline-flex min-h-11 items-center gap-2 px-1 text-sm transition-all duration-200 group"
                 style={{ color: 'var(--text-2)' }}
                 onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--sky)')}
                 onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--text-2)')}
@@ -159,7 +159,7 @@ export default function Hero() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Visit My LinkedIn profile"
-                className="hero-social flex items-center gap-2 text-sm transition-all duration-200 group"
+                className="hero-social inline-flex min-h-11 items-center gap-2 px-1 text-sm transition-all duration-200 group"
                 style={{ color: 'var(--text-2)' }}
                 onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--sky)')}
                 onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--text-2)')}
@@ -176,7 +176,7 @@ export default function Hero() {
                 type="button"
                 onClick={copyHeroEmail}
                 aria-label={emailCopied ? 'Email copied' : 'Copy Email'}
-                className="hero-social flex items-center gap-2 text-sm transition-all duration-200 group"
+                className="hero-social inline-flex min-h-11 items-center gap-2 px-1 text-sm transition-all duration-200 group"
                 style={{ color: emailCopied ? 'var(--sky)' : 'var(--text-2)' }}
                 onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--sky)')}
                 onMouseLeave={(e) => {
@@ -197,7 +197,7 @@ export default function Hero() {
           {/* ── Photo column ── */}
           <div
             className="hero-photo-anim shrink-0 flex justify-center"
-            style={{ animationDelay: '0.2s' }}
+            style={{ animationDelay: '0.08s' }}
           >
             <div className="relative">
               {/* Outer glow */}
@@ -236,8 +236,8 @@ export default function Hero() {
                 height={1024}
                 className="relative rounded-full object-cover object-top"
                 style={{
-                  width: 'clamp(148px, 28vw, 240px)',
-                  height: 'clamp(148px, 28vw, 240px)',
+                  width: 'clamp(124px, 28vw, 240px)',
+                  height: 'clamp(124px, 28vw, 240px)',
                   boxShadow: '0 20px 60px rgba(0,0,0,0.5)',
                 }}
                 loading="eager"

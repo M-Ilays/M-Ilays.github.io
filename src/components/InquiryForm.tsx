@@ -83,10 +83,13 @@ export default function InquiryForm() {
         border: '1px solid var(--border)',
       }}
     >
+      <p className="form-required-note">
+        <span aria-hidden="true">*</span> Required fields
+      </p>
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="flex flex-col gap-1.5">
           <label htmlFor={nameId} className="form-label">
-            Name
+            Name <span aria-hidden="true" className="form-required-marker">*</span>
           </label>
           <input
             id={nameId}
@@ -110,7 +113,7 @@ export default function InquiryForm() {
 
         <div className="flex flex-col gap-1.5">
           <label htmlFor={emailId} className="form-label">
-            Email address
+            Email address <span aria-hidden="true" className="form-required-marker">*</span>
           </label>
           <input
             id={emailId}
@@ -135,12 +138,14 @@ export default function InquiryForm() {
       </div>
 
       <fieldset className="mt-4" aria-describedby={errors.inquiryType ? `${typeId}-error` : undefined}>
-        <legend className="form-label mb-2">Inquiry type</legend>
+        <legend className="form-label mb-2">
+          Inquiry type <span aria-hidden="true" className="form-required-marker">*</span>
+        </legend>
         <div className="flex flex-col sm:flex-row gap-3">
           {INQUIRY_TYPES.map((option) => (
             <label
               key={option.value}
-              className="flex items-center gap-2.5 px-4 py-2.5 rounded-lg cursor-pointer"
+              className="flex min-h-11 items-center gap-2.5 px-4 py-2.5 rounded-lg cursor-pointer"
               style={{
                 border: `1px solid ${form.inquiryType === option.value ? 'var(--sky-dim)' : 'var(--border-hi)'}`,
                 background:
@@ -189,7 +194,8 @@ export default function InquiryForm() {
 
       <div className="flex flex-col gap-1.5 mt-4">
         <label htmlFor={messageId} className="form-label">
-          Tell me about the role or project
+          Tell me about the role or project{' '}
+          <span aria-hidden="true" className="form-required-marker">*</span>
         </label>
         <textarea
           id={messageId}
@@ -213,7 +219,7 @@ export default function InquiryForm() {
       <div className="mt-5 flex flex-col sm:flex-row sm:items-center gap-4">
         <button
           type="submit"
-          className="btn-primary justify-center min-w-40 disabled:opacity-70 disabled:cursor-not-allowed"
+          className="btn-primary justify-center min-h-11 min-w-40 disabled:opacity-70 disabled:cursor-not-allowed"
           disabled={sending}
         >
           {sending ? (

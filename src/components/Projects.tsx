@@ -35,11 +35,11 @@ export default function Projects() {
               <Reveal
                 key={proj.name}
                 delay={i * 80}
-                className={proj.featured ? 'md:col-span-2' : ''}
+                className="h-full"
               >
                 <article
                   className={`relative flex flex-col rounded-[14px] overflow-hidden h-full transition-all duration-300 ${
-                    proj.featured ? 'md:flex-row' : ''
+                    proj.featured ? 'lg:flex-row xl:flex-col' : ''
                   }`}
                   style={{
                     background: 'linear-gradient(145deg, var(--surface) 0%, var(--bg-2) 100%)',
@@ -69,7 +69,9 @@ export default function Projects() {
 
                   <div
                     className={`flex flex-col flex-1 p-5 sm:p-6 ${
-                      proj.featured ? 'md:grid md:grid-cols-[minmax(0,1.4fr)_minmax(14rem,0.8fr)] md:gap-x-8' : ''
+                      proj.featured
+                        ? 'lg:grid lg:grid-cols-[minmax(0,1.4fr)_minmax(14rem,0.8fr)] lg:gap-x-8 xl:flex xl:flex-col'
+                        : ''
                     }`}
                   >
                     <p
@@ -96,7 +98,7 @@ export default function Projects() {
                     {proj.highlights.length > 0 && (
                       <ul
                         className={`space-y-1.5 mb-5 flex-1 ${
-                          proj.featured ? 'md:col-start-2 md:row-start-1 md:row-span-4 md:mt-1' : ''
+                          proj.featured ? 'lg:col-start-2 lg:row-start-1 lg:row-span-4 lg:mt-1' : ''
                         }`}
                         aria-label="Project details"
                       >
@@ -118,8 +120,8 @@ export default function Projects() {
                     )}
 
                     <div
-                      className={`flex flex-wrap gap-1.5 mb-5 ${
-                        proj.featured ? 'md:col-start-1' : ''
+                      className={`flex flex-wrap content-start gap-1.5 mb-5 ${
+                        proj.featured ? 'lg:col-start-1' : ''
                       }`}
                       role="list"
                       aria-label="Topics"
@@ -128,7 +130,7 @@ export default function Projects() {
                         <span
                           key={t}
                           role="listitem"
-                          className="text-[12px] px-2.5 py-0.5 rounded-full font-medium"
+                          className="tag"
                           style={{
                             background: `${color}10`,
                             border: `1px solid ${color}28`,
@@ -145,8 +147,8 @@ export default function Projects() {
                         href={proj.github}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className={`inline-flex items-center gap-2 text-sm font-semibold mt-auto self-start ${
-                          proj.featured ? 'md:col-start-1' : ''
+                        className={`inline-flex min-h-11 items-center gap-2 px-2 text-sm font-semibold mt-auto self-start ${
+                          proj.featured ? 'lg:col-start-1' : ''
                         }`}
                         style={{ color }}
                         aria-label={`View ${proj.name} on GitHub`}

@@ -196,7 +196,7 @@ function EmailCard() {
       <button
         type="button"
         onClick={handleCopy}
-        className="ml-auto shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-colors"
+        className="ml-auto inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-colors"
         style={{
           background: copied ? 'rgba(52,211,153,0.12)' : `${color}14`,
           border: `1px solid ${copied ? 'rgba(52,211,153,0.35)' : `${color}28`}`,

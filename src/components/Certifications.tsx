@@ -73,7 +73,7 @@ export default function Certifications() {
         <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {certifications.map((certification, index) => (
             <li key={certification.id}>
-              <Reveal delay={index * 50}>
+              <Reveal delay={index * 20} className="h-full">
                 <CertificationCard
                   certification={certification}
                   onPreview={() => setActivePreviewId(certification.id)}
@@ -226,36 +226,31 @@ function CertificationCard({ certification, onPreview }: CertificationCardProps)
       </ul>
 
       <div className="mt-auto flex flex-wrap items-center gap-4 pt-5">
-        <a
-          href={certification.certificateUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 text-sm font-semibold"
-          style={{ color: 'var(--sky)' }}
-          aria-label={`View certificate for ${certification.title}`}
-        >
-          View Certificate
-          <ExternalLink size={13} aria-hidden="true" />
-        </a>
-
         {certification.previewImage && (
           <button
             type="button"
             onClick={onPreview}
-            className="inline-flex items-center gap-1.5 text-sm font-semibold"
+            className="order-1 inline-flex min-h-11 items-center gap-1.5 px-2 text-sm font-semibold"
             style={{ color: 'var(--text-2)' }}
             aria-label={`Preview ${certification.title}`}
           >
             Preview Certificate
           </button>
         )}
+
+        <a
+          href={certification.certificateUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="order-2 inline-flex min-h-11 items-center gap-1.5 px-2 text-sm font-semibold"
+          style={{ color: 'var(--sky)' }}
+          aria-label={`View certificate for ${certification.title}`}
+        >
+          View Certificate
+          <ExternalLink size={13} aria-hidden="true" />
+        </a>
       </div>
 
-      {!certification.previewImage && (
-        <p className="mt-3 text-xs" style={{ color: 'var(--text-3)' }}>
-          Certificate image not available
-        </p>
-      )}
     </article>
   )
 }

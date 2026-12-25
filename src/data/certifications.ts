@@ -36,6 +36,7 @@ export const certifications: Certification[] = [
     skills: ['Playwright', 'Agentic AI', 'MCP', 'Test Automation'],
     certificateUrl:
       'https://us-central1-testautomationu-9e0b6.cloudfunctions.net/app/sharable/ed28a354',
+    previewImage: '/certificates/tau-ed28a354.png',
   },
   {
     id: 'tau-custom-mcp-quality-engineering',
@@ -53,6 +54,7 @@ export const certifications: Certification[] = [
     skills: ['MCP', 'Quality Engineering', 'Java', 'Spring Boot'],
     certificateUrl:
       'https://us-central1-testautomationu-9e0b6.cloudfunctions.net/app/sharable/e685056c',
+    previewImage: '/certificates/tau-e685056c.png',
   },
   {
     id: 'aws-agentic-ai-business-professional',
@@ -76,6 +78,7 @@ export const certifications: Certification[] = [
     issuedAt: { dateTime: '2025-10-08', label: 'October 8, 2025' },
     skills: ['Selenium WebDriver', 'Java', 'Test Automation'],
     certificateUrl: 'https://coursera.org/verify/MOLNSQCQAPV2',
+    previewImage: '/certificates/coursera-selenium-webdriver-java.jpeg',
   },
   {
     id: 'google-ai-essentials',
@@ -98,7 +101,7 @@ export const certifications: Certification[] = [
       { src: '/issuer-logos/udacity.svg', alt: 'Udacity logo', width: 24, height: 24 },
       { src: '/issuer-logos/aws.svg', alt: 'AWS logo', width: 44, height: 27 },
     ],
-    issuedAt: null,
+    issuedAt: { dateTime: '2026-04-28', label: 'April 28, 2026' },
     skills: ['AWS AI', 'Generative AI', 'Amazon Bedrock', 'Responsible AI'],
     certificateUrl: 'https://www.udacity.com/certificate/e/10be5fb8-3631-11f1-9797-7b75b499e4fa',
   },
